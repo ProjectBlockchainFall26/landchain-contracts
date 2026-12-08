@@ -5,14 +5,16 @@ lawyer, family or stool). LandChain records the **result** so that nobody can qu
 
 1. **Identity.** A person links their wallet to a Ghana Card. Only a hash of the card goes on chain. An identity
    officer verifies it.
-2. **Register.** The verified owner applies with the parcel ID, the regional plan number, the GhanaPostGPS address,
-   the GPS boundary and the SHA-256 fingerprints of the site plan, indenture and search report.
-3. **Fees.** The owner pays the official fees in cedis as usual. The registrar records each receipt in `FeeLedger`
-   (amount + hash of the receipt number). A receipt can't be recorded twice.
-4. **Approve.** The Lands Commission registrar approves. The contract refuses until the stamp duty and registration
-   fee are recorded, then mints the title as an **ERC-721 NFT** to the owner and the record is locked.
-5. **Transfer.** To record a new owner, the owner requests a transfer, the registrar records the transfer fee and
-   approves it. Neither can move a title alone. Every owner is kept on chain in `ownerHistory`.
+2. **Register.** The verified owner applies. On chain go only the parcel ID, the GPS boundary and the **hash of the
+   parcel record**. The record itself (interest, allodial holder, region, plan number, GhanaPostGPS address, area and
+   the SHA-256 fingerprints of the site plan, indenture and search report) is kept by the Lands Commission's backend.
+   Anyone holding the record can recompute its hash and check it hasn't been changed (`scripts/record.js`).
+3. **Fees.** The owner pays the official fees in cedis as usual. The registrar records each receipt with the Lands
+   Commission's backend (off chain, no gas). The backend won't let the registrar approve until the fees are recorded.
+4. **Approve.** The Lands Commission registrar approves. The contract mints the title as an **ERC-721 NFT** to the
+   owner and the record is locked.
+5. **Transfer.** To record a new owner, the owner requests a transfer and the registrar approves it. Neither can move
+   a title alone. Every owner is kept on chain in `ownerHistory`.
 6. **Verify.** Anyone can read any title, its boundary and its full history for free.
 
 Toolchain, same as the course: **Truffle 5, Solidity 0.8.20 (EVM paris), OpenZeppelin 5.0.2, Ganache, web3.js v4.**
@@ -101,7 +103,7 @@ run `setup:all` on your own chain afterwards.
 | Script | What it does |
 |---|---|
 | `npm run contracts:compile` | Compile and write `shared/abi/*.json` |
-| `npm run contracts:test` | 25 tests: identity, registration, tamper-proof ownership, transfers and fee receipts (needs `npm run chain` running) |
+| `npm run contracts:test` | 18 tests: identity, registration, the record hash, tamper-proof ownership and transfers (needs `npm run chain` running) |
 | `npm run deploy:local` | Deploy to Ganache and record addresses in `shared/deployments.local.json` |
 | `npm run seed:local` | Create the demo identities, parcels and transfers with real transactions |
 | `npm run deploy:sepolia` | Deploy to Sepolia |
@@ -116,8 +118,11 @@ run `setup:all` on your own chain afterwards.
 | 6 | Kwabena Ofori | Identity pending |
 | 7 | Efua Mensah | No profile yet (use her to demo the flow from scratch) |
 
-Seed: 14 parcels around Berekuso, each with a plan number, GPS address, three document fingerprints and recorded
-fees (search, stamp duty on an illustrative GH¢ 60,000/acre, registration, and transfer where relevant). 10 registered, GA-BRK-0001 and GA-BRK-0008 already transferred once,
+Seed: 14 parcels around Berekuso. On chain: ID, boundary, owners, status and record hash. Off chain, written to
+`shared/demo-records.local.json` for the backend (`python manage.py sync_contracts && python manage.py seed_demo_users`):
+each parcel's record (plan number, GPS address, three document fingerprints) and its fee receipts (search, stamp duty
+on an illustrative GH¢ 60,000/acre, registration, and transfer where relevant). Salts are random, so every reseed is a
+new world. 10 registered, GA-BRK-0001 and GA-BRK-0008 already transferred once,
 GA-BRK-0006 with a transfer waiting for the registrar, GA-BRK-0013 and GA-BRK-0014 waiting for registration.
 
 ## Architecture
@@ -126,22 +131,21 @@ GA-BRK-0006 with a transfer waiting for the registrar, GA-BRK-0013 and GA-BRK-00
             LandAccessControl  (one role hub: admin, REGISTRAR_ROLE, ID_OFFICER_ROLE)
                     ▲  each contract inherits LandRoleGuard and asks the hub "does X hold role Y?"
           ┌─────────┴──────────┬───────────────────────┐
-  IdentityRegistry ◄──── TitleRegistry (ERC-721 "GLT") ◄──► FeeLedger
-   who is who:            apply → registrar approves → mint     registrar records official receipts;
-   card hash, verified?   request → registrar approves → move   TitleRegistry won't approve without them
+  IdentityRegistry ◄──── TitleRegistry (ERC-721 "GLT")
+   who is who:            parcel ID + boundary + owners + status + recordHash
+   card hash, verified?   apply → registrar approves → mint; request → registrar approves → move
 ```
 
 | Contract | Key functions |
 |---|---|
 | `LandAccessControl` | `grantRole`, `revokeRole`, `rolesOf`, `isOfficer` |
 | `IdentityRegistry` | `submitProfile(cardHash, citizen)`, `verifyProfile`, `rejectProfile`, `profileOf`, `isVerified`, `members`, `publicIdOf` |
-| `FeeLedger` | `recordPayment(recordId, kind, amountPesewas, receiptHash)`, `isPaid`, `transferFeePaid`, `getPayment`, `paymentsOf` |
-| `TitleRegistry` | `setFeeLedger`, `submitApplication(tuple)`, `approveApplication`, `rejectApplication`, `requestTransfer`, `cancelTransfer`, `approveTransfer`, `rejectTransfer`, `getParcel`, `getBoundary`, `getDocs`, `ownerHistory`, `getApplication`, `getTransfer`, `recordOfParcelId` |
+| `TitleRegistry` | `submitApplication(parcelId, lats, lngs, recordHash)`, `approveApplication`, `rejectApplication`, `requestTransfer`, `cancelTransfer`, `approveTransfer`, `rejectTransfer`, `getParcel`, `getBoundary`, `ownerHistory`, `getApplication`, `getTransfer`, `recordOfParcelId` |
 
 ### Events (the audit trail)
 
 `ProfileSubmitted`, `ProfileVerified`, `ProfileRejected`, `ApplicationSubmitted`, `ApplicationApproved`,
-`ApplicationRejected`, `TitleMinted`, `PaymentRecorded`, `TransferRequested`, `TransferApproved`, `TransferRejected`, `TransferCancelled`,
+`ApplicationRejected`, `TitleMinted`, `TransferRequested`, `TransferApproved`, `TransferRejected`, `TransferCancelled`,
 plus the standard ERC-721 `Transfer`. The web app builds every title's history and the activity log from these.
 
 ### How the front end uses them
@@ -150,8 +154,8 @@ plus the standard ERC-721 `Transfer`. The web app builds every title's history a
 |---|---|
 | Identity: submit Ghana Card | `IdentityRegistry.submitProfile(keccak256("landchain-card:" + card), citizen)` |
 | Review queue: verify identity | `IdentityRegistry.verifyProfile(address)` |
-| Register Land | `TitleRegistry.submitApplication({parcelId, interest, holder, region, location, planNumber, gpsAddress, acresX100, lats, lngs, docs: [{docType, hash}]})` |
-| Review queue: record a fee receipt | `FeeLedger.recordPayment(recordId, kind, amountPesewas, keccak256(receiptNo))` |
+| Register Land | `TitleRegistry.submitApplication(parcelId, lats, lngs, recordHash)` (the backend stores the record and prepares the call) |
+| Review queue: record a fee receipt | backend only (`POST /parcels/{id}/payments`), no transaction |
 | Review queue: approve registration | `TitleRegistry.approveApplication(appId)` (mints the NFT) |
 | Title record: transfer ownership | `TitleRegistry.requestTransfer(recordId, newOwner)` |
 | Review queue: approve transfer | `TitleRegistry.approveTransfer(transferId)` (moves the NFT) |
@@ -167,14 +171,18 @@ plus the standard ERC-721 `Transfer`. The web app builds every title's history a
 - **One active record per parcel ID and per boundary.** Rejection frees both for a corrected application.
 - **Coordinates in micro-degrees**, bounded to Ghana's box (Solidity has no decimals). Overlap between different
   polygons is checked in the web app before submitting.
-- **Privacy: the chain is public.** Anything in a contract (even `private` variables) can be read by anyone running a
-  node. So only a card hash, a pseudonymous public ID (`GH-` + 4 bytes of keccak256(address)), document *types and
-  fingerprints* and receipt-number hashes go on chain. Names, files (and their file names), Ghana Card numbers and
-  enquiry messages stay off chain with the Lands Commission. Anyone holding a copy of a document can prove it is the
-  registered version by hashing it.
-- **Fees on chain, money off chain.** Fees are paid in cedis outside the system; the registrar records each official
-  receipt. Receipt numbers are hashed and can't be reused, and approval is blocked until the required fees exist.
-  `FeeLedger` is a separate contract because `TitleRegistry` is close to Ethereum's 24 KB contract size limit.
+- **Privacy: the chain is public, so it holds the minimum.** Anything in a contract (even `private` variables) can be
+  read by anyone running a node. So on chain there is only what proves a title: parcel ID, boundary, owner and past
+  owners (pseudonymous addresses, shown as `GH-` + 4 bytes of keccak256(address)), status, a card hash per person, and
+  one `recordHash` per application. Names, files, Ghana Card numbers, plan numbers, addresses, fees, refusal reasons
+  and enquiry messages stay off chain with the Lands Commission.
+- **One hash seals the off-chain record.** `recordHash` = keccak256 of the record's canonical JSON (sorted keys, no
+  spaces, UTF-8; `scripts/record.js`, mirrored by the backend's `registry/records.py`). It includes the document
+  fingerprints and a random salt, so anyone holding the record or a document can prove it is the registered version,
+  and nobody can guess a record from its hash.
+- **Fees off chain.** Fees are paid in cedis outside the system and recorded by the registrar in the backend, which
+  refuses an approval until the required receipts exist. Recording them on chain cost gas and made fee amounts public
+  without adding protection: the registrar who records the receipt is the same office that approves.
 - **Readable errors:** every `require` message is the sentence the UI shows.
 
 ## Assumptions

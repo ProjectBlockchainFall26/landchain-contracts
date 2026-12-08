@@ -1,4 +1,4 @@
-const { deploySystem, verifiedCitizen, titledParcel, receipt, FEE, expectRevert, STATUS, DECISION } = require("./helpers/setup");
+const { deploySystem, verifiedCitizen, titledParcel, application, expectRevert, STATUS, DECISION } = require("./helpers/setup");
 
 contract("TitleRegistry: tamper-proof ownership and transfers", (accounts) => {
   const ama = accounts[2], kofi = accounts[3], yaw = accounts[4], stranger = accounts[7];
@@ -29,8 +29,6 @@ contract("TitleRegistry: tamper-proof ownership and transfers", (accounts) => {
     assert.equal(await sys.titles.ownerOf(1), ama); // nothing moves until the registrar signs
     await expectRevert(sys.titles.requestTransfer(rec, kofi, { from: ama }), "no pending transfer");
     await expectRevert(sys.titles.approveTransfer(1, { from: ama }), "Only the registrar can approve a transfer");
-    await expectRevert(sys.titles.approveTransfer(1, { from: sys.registrar }), "Record the transfer fee before approving");
-    await sys.fees.recordPayment(rec, FEE.Transfer, 97300, receipt(), { from: sys.registrar });
 
     const tx = await sys.titles.approveTransfer(1, { from: sys.registrar });
     assert.ok(tx.logs.find((l) => l.event === "TransferApproved"));
@@ -48,8 +46,8 @@ contract("TitleRegistry: tamper-proof ownership and transfers", (accounts) => {
 
   it("a rejected or cancelled transfer leaves the owner unchanged", async () => {
     await sys.titles.requestTransfer(rec, kofi, { from: ama });
-    await expectRevert(sys.titles.rejectTransfer(1, "", { from: sys.registrar }), "A reason is required to reject");
-    await sys.titles.rejectTransfer(1, "No signed indenture", { from: sys.registrar });
+    await expectRevert(sys.titles.rejectTransfer(1, { from: kofi }), "Only the registrar can reject a transfer");
+    await sys.titles.rejectTransfer(1, { from: sys.registrar });
     await expectRevert(sys.titles.approveTransfer(1, { from: sys.registrar }), "already been decided");
 
     await sys.titles.requestTransfer(rec, kofi, { from: ama });
@@ -62,7 +60,7 @@ contract("TitleRegistry: tamper-proof ownership and transfers", (accounts) => {
 
   it("a pending application cannot be transferred", async () => {
     await verifiedCitizen(sys, yaw, 3);
-    await sys.titles.submitApplication(require("./helpers/setup").application("GA-BRK-0016", 1), { from: yaw });
+    await sys.titles.submitApplication(...application("GA-BRK-0016", 1), { from: yaw });
     const pending = Number(await sys.titles.recordOfParcelId("GA-BRK-0016"));
     await expectRevert(sys.titles.requestTransfer(pending, kofi, { from: yaw }), "Only a registered title");
   });
