@@ -1,4 +1,5 @@
-// Fee schedule used for estimates in the seed (the web app has the same table in src/lib/landchain/fees.ts).
+// Fee schedule used for the demo receipts in the seed (the backend has the same table in landchain/fees/schedule.py).
+// Fees are recorded off chain by the Lands Commission (E10); the seed writes them to shared/demo-records.local.json.
 // Lands Commission figures as published in its fee schedule (reported by YEN.com.gh, Oct 2026);
 // stamp duty bands from the Stamp Duty Act 2005 (Act 689) as amended by Act 1109 (in force 1 Jan 2024).
 // Estimates only: always confirm with the Lands Commission and the GRA.

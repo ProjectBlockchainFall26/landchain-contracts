@@ -184,12 +184,6 @@
         "internalType": "address",
         "name": "by",
         "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "string",
-        "name": "reason",
-        "type": "string"
       }
     ],
     "name": "ApplicationRejected",
@@ -227,6 +221,12 @@
         "internalType": "uint256",
         "name": "pillars",
         "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "recordHash",
+        "type": "bytes32"
       }
     ],
     "name": "ApplicationSubmitted",
@@ -408,12 +408,6 @@
         "internalType": "address",
         "name": "by",
         "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "string",
-        "name": "reason",
-        "type": "string"
       }
     ],
     "name": "TransferRejected",
@@ -552,20 +546,6 @@
         "internalType": "uint256",
         "name": "",
         "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function",
-    "constant": true
-  },
-  {
-    "inputs": [],
-    "name": "feeLedger",
-    "outputs": [
-      {
-        "internalType": "contract IFeeLedger",
-        "name": "",
-        "type": "address"
       }
     ],
     "stateMutability": "view",
@@ -907,91 +887,24 @@
   {
     "inputs": [
       {
-        "internalType": "contract IFeeLedger",
-        "name": "ledger",
-        "type": "address"
-      }
-    ],
-    "name": "setFeeLedger",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
+        "internalType": "string",
+        "name": "parcelId",
+        "type": "string"
+      },
       {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "parcelId",
-            "type": "string"
-          },
-          {
-            "internalType": "enum TitleRegistry.Interest",
-            "name": "interest",
-            "type": "uint8"
-          },
-          {
-            "internalType": "string",
-            "name": "holder",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "region",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "location",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "planNumber",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "gpsAddress",
-            "type": "string"
-          },
-          {
-            "internalType": "uint32",
-            "name": "acresX100",
-            "type": "uint32"
-          },
-          {
-            "internalType": "int32[]",
-            "name": "lats",
-            "type": "int32[]"
-          },
-          {
-            "internalType": "int32[]",
-            "name": "lngs",
-            "type": "int32[]"
-          },
-          {
-            "components": [
-              {
-                "internalType": "string",
-                "name": "docType",
-                "type": "string"
-              },
-              {
-                "internalType": "bytes32",
-                "name": "hash",
-                "type": "bytes32"
-              }
-            ],
-            "internalType": "struct TitleRegistry.Doc[]",
-            "name": "docs",
-            "type": "tuple[]"
-          }
-        ],
-        "internalType": "struct TitleRegistry.ApplicationInput",
-        "name": "input",
-        "type": "tuple"
+        "internalType": "int32[]",
+        "name": "lats",
+        "type": "int32[]"
+      },
+      {
+        "internalType": "int32[]",
+        "name": "lngs",
+        "type": "int32[]"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "recordHash",
+        "type": "bytes32"
       }
     ],
     "name": "submitApplication",
@@ -1024,11 +937,6 @@
         "internalType": "uint256",
         "name": "appId",
         "type": "uint256"
-      },
-      {
-        "internalType": "string",
-        "name": "reason",
-        "type": "string"
       }
     ],
     "name": "rejectApplication",
@@ -1092,11 +1000,6 @@
         "internalType": "uint256",
         "name": "transferId",
         "type": "uint256"
-      },
-      {
-        "internalType": "string",
-        "name": "reason",
-        "type": "string"
       }
     ],
     "name": "rejectTransfer",
@@ -1136,41 +1039,6 @@
             "type": "string"
           },
           {
-            "internalType": "enum TitleRegistry.Interest",
-            "name": "interest",
-            "type": "uint8"
-          },
-          {
-            "internalType": "string",
-            "name": "holder",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "region",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "location",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "planNumber",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "gpsAddress",
-            "type": "string"
-          },
-          {
-            "internalType": "uint32",
-            "name": "acresX100",
-            "type": "uint32"
-          },
-          {
             "internalType": "enum TitleRegistry.Status",
             "name": "status",
             "type": "uint8"
@@ -1184,6 +1052,11 @@
             "internalType": "uint256",
             "name": "tokenId",
             "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "recordHash",
+            "type": "bytes32"
           },
           {
             "internalType": "uint64",
@@ -1224,38 +1097,6 @@
         "internalType": "int32[]",
         "name": "lngs",
         "type": "int32[]"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function",
-    "constant": true
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "recordId",
-        "type": "uint256"
-      }
-    ],
-    "name": "getDocs",
-    "outputs": [
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "docType",
-            "type": "string"
-          },
-          {
-            "internalType": "bytes32",
-            "name": "hash",
-            "type": "bytes32"
-          }
-        ],
-        "internalType": "struct TitleRegistry.Doc[]",
-        "name": "",
-        "type": "tuple[]"
       }
     ],
     "stateMutability": "view",
@@ -1357,11 +1198,6 @@
             "internalType": "uint64",
             "name": "decidedAt",
             "type": "uint64"
-          },
-          {
-            "internalType": "string",
-            "name": "reason",
-            "type": "string"
           }
         ],
         "internalType": "struct TitleRegistry.Application",
@@ -1433,11 +1269,6 @@
             "internalType": "uint64",
             "name": "decidedAt",
             "type": "uint64"
-          },
-          {
-            "internalType": "string",
-            "name": "reason",
-            "type": "string"
           }
         ],
         "internalType": "struct TitleRegistry.TransferRequest",

@@ -2,15 +2,17 @@
 // Berekuso, two completed ownership transfers and one waiting for the registrar.
 // Every step is a real transaction. Run after `npm run deploy:local`:  npm run seed:local
 //
-// Also writes shared/demo-accounts.local.json (address -> display name). Names never go on chain; the
-// web app uses this file to label the deterministic Ganache accounts.
+// Also writes two files for the backend (python manage.py sync_contracts && python manage.py seed_demo_users):
+//   shared/demo-accounts.local.json  address -> display name. Names never go on chain.
+//   shared/demo-records.local.json   the off-chain parcel records (whose hashes are on chain) and fee receipts.
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
 const IdentityRegistry = artifacts.require("IdentityRegistry");
 const TitleRegistry = artifacts.require("TitleRegistry");
-const FeeLedger = artifacts.require("FeeLedger");
 const F = require("./fees");
+const { recordHash } = require("./record");
 
 // ---- geometry (same as the web app's geo.ts) ----
 const ORIGIN = [5.7505, -0.2275]; // Berekuso, Eastern Region
@@ -27,7 +29,6 @@ function makeQuad(cx, cy, acres, angleDeg, aspect = 1.2, skew = 0.08) {
 }
 const micro = (deg) => Math.round(deg * 1e6);
 
-const INTEREST = { Allodial: 0, "Customary freehold": 1, "Common-law freehold": 2, Leasehold: 3 };
 
 module.exports = async function (callback) {
   try {
@@ -41,11 +42,13 @@ module.exports = async function (callback) {
 
     const identity = await IdentityRegistry.deployed();
     const titles = await TitleRegistry.deployed();
-    const fees = await FeeLedger.deployed();
     let receiptNo = 4100;
-    // The registrar records an official receipt (amount in GH¢, receipt number hashed).
-    const pay = (recordId, kind, cedis) =>
-      fees.recordPayment(recordId, kind, F.pesewas(cedis), web3.utils.soliditySha3(`LC/RCPT/2026/${++receiptNo}`), { from: REGISTRAR });
+    // Fee receipts are recorded off chain by the Lands Commission; the backend imports these.
+    const payments = [];
+    const pay = (parcelId, hash, kind, cedis, transferId = null) =>
+      payments.push({ parcel_id: parcelId, record_hash: hash, kind, amount_pesewas: F.pesewas(cedis),
+                      receipt_no: `LC/RCPT/2026/${++receiptNo}`, transfer_id: transferId });
+    const records = [];
     if (Number(await titles.parcelCount()) > 0) {
       console.log("Chain already has parcels; skipping seed. Run `npm run setup:local` on a fresh chain to reseed.");
       return callback();
@@ -85,29 +88,38 @@ module.exports = async function (callback) {
     for (const [i, [id, owner, acres, interest, holder, status, cx, cy, angle, to]] of rows.entries()) {
       const pts = makeQuad(cx, cy, acres, angle, 1.1 + (i % 3) * 0.15, (i % 4) * 0.05);
       const n = id.slice(-4);
-      await titles.submitApplication({
-        parcelId: id, interest: INTEREST[interest], holder, region: "Eastern", location: "Berekuso, Eastern Region",
-        planNumber: `SER B${4100 + Number(n)}/26`, gpsAddress: `EA-${String(1700 + Number(n) * 7)}-${String(5600 + Number(n) * 13).padStart(4, "0")}`,
-        acresX100: Math.round(acres * 100), lats: pts.map((p) => micro(p[0])), lngs: pts.map((p) => micro(p[1])),
-        // Only the type and fingerprint go on chain; the files stay with the Lands Commission.
+      // The details stay in the Lands Commission's database; only the record's hash goes on chain.
+      // The files stay with the Lands Commission too; the record holds their type and fingerprint.
+      const record = {
+        version: 1, parcel_id: id, interest, holder, region: "Eastern", location: "Berekuso, Eastern Region",
+        plan_number: `SER B${4100 + Number(n)}/26`,
+        gps_address: `EA-${String(1700 + Number(n) * 7)}-${String(5600 + Number(n) * 13).padStart(4, "0")}`,
+        acres_x100: Math.round(acres * 100),
         docs: [
-          { docType: "Site plan", hash: web3.utils.sha3(`${id}-site-plan`) },
-          { docType: "Indenture", hash: web3.utils.sha3(`${id}-indenture`) },
-          { docType: "Search report", hash: web3.utils.sha3(`${id}-search-report`) },
+          { doc_type: "Site plan", sha256: web3.utils.sha3(`${id}-site-plan`) },
+          { doc_type: "Indenture", sha256: web3.utils.sha3(`${id}-indenture`) },
+          { doc_type: "Search report", sha256: web3.utils.sha3(`${id}-search-report`) },
         ],
-      }, { from: owner });
-      const recordId = Number(await titles.recordOfParcelId(id));
+        // Random, like a real application: a reseeded chain gets new hashes, so off-chain receipts from an
+        // earlier demo world can't attach to this one.
+        salt: "0x" + crypto.randomBytes(16).toString("hex"),
+      };
+      const hash = recordHash(record);
+      records.push({ record, record_hash: hash, applicant: owner.toLowerCase() });
+      await titles.submitApplication(id, pts.map((p) => micro(p[0])), pts.map((p) => micro(p[1])), hash, { from: owner });
       // Declared consideration for stamp duty: an illustrative GH¢ 60,000 per acre.
-      await pay(recordId, F.KIND.OfficialSearch, F.OFFICIAL_SEARCH);
+      pay(id, hash, "Official search", F.OFFICIAL_SEARCH);
       if (status === "pending") { log(`${id} applied by ${label.get(owner)}, waiting for the registrar`); continue; }
-      await pay(recordId, F.KIND.StampDuty, F.stampDuty(Math.round(acres * 60000)));
-      await pay(recordId, F.KIND.FirstRegistration, F.perAcre(F.FIRST_REGISTRATION_PER_ACRE, acres));
+      pay(id, hash, "Stamp duty", F.stampDuty(Math.round(acres * 60000)));
+      pay(id, hash, "First registration", F.perAcre(F.FIRST_REGISTRATION_PER_ACRE, acres));
       await titles.approveApplication(Number(await titles.applicationCount()), { from: REGISTRAR });
       if (to) {
+        const recordId = Number(await titles.recordOfParcelId(id));
         await titles.requestTransfer(recordId, to, { from: owner });
+        const transferId = Number(await titles.transferCount());
         if (status === "transferred") {
-          await pay(recordId, F.KIND.Transfer, F.perAcre(F.TRANSFER_PER_ACRE, acres));
-          await titles.approveTransfer(Number(await titles.transferCount()), { from: REGISTRAR });
+          pay(id, hash, "Transfer", F.perAcre(F.TRANSFER_PER_ACRE, acres), transferId);
+          await titles.approveTransfer(transferId, { from: REGISTRAR });
         }
       }
       const extra = status === "transferred" ? `, transferred to ${label.get(to)}`
@@ -117,7 +129,10 @@ module.exports = async function (callback) {
 
     const file = path.join(__dirname, "..", "shared", "demo-accounts.local.json");
     fs.writeFileSync(file, JSON.stringify(names.map(([address, name]) => ({ address, name })), null, 2) + "\n");
+    const recFile = path.join(__dirname, "..", "shared", "demo-records.local.json");
+    fs.writeFileSync(recFile, JSON.stringify({ records, payments }, null, 2) + "\n");
     console.log(`\nSeeded. Labels for the demo accounts written to ${path.relative(process.cwd(), file)}`);
+    console.log(`Off-chain parcel records and fee receipts written to ${path.relative(process.cwd(), recFile)}`);
     void EFUA;
     callback();
   } catch (e) {

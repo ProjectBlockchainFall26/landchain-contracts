@@ -7,27 +7,17 @@ import {LandAccessControl} from "./LandAccessControl.sol";
 import {LandRoleGuard} from "./base/LandRoleGuard.sol";
 import {IdentityRegistry} from "./IdentityRegistry.sol";
 
-/// @notice What TitleRegistry needs to know from the FeeLedger: has the registrar recorded the receipts?
-interface IFeeLedger {
-    function isPaid(uint256 recordId, uint8 kind) external view returns (bool);
-    function transferFeePaid(uint256 transferId) external view returns (bool);
-}
-
 /// @title TitleRegistry
-/// @notice The land register. A verified owner applies to register a parcel (with its GPS boundary and
-///         document hashes); the Lands Commission registrar approves it and an ERC-721 title is minted
-///         to the owner. After that the record cannot be edited, and ownership changes only when the
-///         owner requests a transfer AND the registrar approves it. Neither side can move a title alone.
-/// @dev The sale itself happens off chain (indenture, lawyer, family or stool). This contract records
-///      the result. A pending application has a record id but no token; the token is minted on approval.
+/// @notice The land register, kept to the minimum: which parcel (its id and GPS boundary), who owns it, who
+///         owned it before, and its status. A verified owner applies; the Lands Commission registrar approves
+///         and an ERC-721 title is minted to the owner. Ownership changes only when the owner requests a
+///         transfer AND the registrar approves it. Neither side can move a title alone.
+/// @dev Everything else about a parcel (interest, allodial holder, region, plan number, GhanaPostGPS address,
+///      area, document fingerprints) is kept in the Lands Commission's database. The contract stores one
+///      `recordHash`, the keccak256 of that database record, fixed at application time: anyone holding the
+///      record can recompute the hash and check it hasn't been changed. Fees and reasons for refusals are
+///      off chain too. The sale itself happens off chain; this contract records the result.
 contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
-    enum Interest {
-        Allodial,
-        CustomaryFreehold,
-        CommonLawFreehold,
-        Leasehold
-    }
-
     enum Status {
         Pending, // applied, waiting for the registrar
         Registered, // title minted
@@ -42,25 +32,12 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         Cancelled
     }
 
-    /// @dev Only the type and the fingerprint go on chain. The file (and its name, which may contain a person's
-    ///      name) is held off chain by the Lands Commission, because everything in a contract is publicly readable.
-    struct Doc {
-        string docType; // Site plan, Indenture, Search report, Stool/family consent
-        bytes32 hash; // SHA-256 of the file
-    }
-
     struct Parcel {
         string parcelId; // Lands Commission id, e.g. GA-BRK-0015
-        Interest interest;
-        string holder; // allodial holder: stool, skin or family
-        string region;
-        string location;
-        string planNumber; // regional / plan number from the approved site plan, e.g. SGE B4110/25
-        string gpsAddress; // GhanaPostGPS digital address, e.g. EV-1715-0564
-        uint32 acresX100; // area in hundredths of an acre (Solidity has no decimals)
         Status status;
         address owner;
         uint256 tokenId; // 0 until the registrar approves
+        bytes32 recordHash; // keccak256 of the off-chain record (details + document fingerprints)
         uint64 registeredAt;
         uint64 updatedAt;
     }
@@ -72,7 +49,6 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         Decision decision;
         address decidedBy;
         uint64 decidedAt;
-        string reason; // why it was rejected
     }
 
     struct TransferRequest {
@@ -83,21 +59,6 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         Decision decision;
         address decidedBy;
         uint64 decidedAt;
-        string reason;
-    }
-
-    struct ApplicationInput {
-        string parcelId;
-        Interest interest;
-        string holder;
-        string region;
-        string location;
-        string planNumber;
-        string gpsAddress;
-        uint32 acresX100;
-        int32[] lats; // micro-degrees: 5.603717 -> 5603717
-        int32[] lngs;
-        Doc[] docs;
     }
 
     // Ghana's bounding box in micro-degrees, so a typo cannot put a parcel at sea.
@@ -107,16 +68,10 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
     int32 public constant MAX_LNG = 1_300_000;
 
     IdentityRegistry public immutable identity;
-    IFeeLedger public feeLedger; // set once by the admin after both contracts are deployed
-
-    // FeeLedger kinds this contract checks (must match FeeLedger.Kind).
-    uint8 private constant FEE_STAMP_DUTY = 1;
-    uint8 private constant FEE_FIRST_REGISTRATION = 2;
 
     Parcel[] private _parcels; // record id = index + 1
     mapping(uint256 => int32[]) private _lats;
     mapping(uint256 => int32[]) private _lngs;
-    mapping(uint256 => Doc[]) private _docs;
     mapping(uint256 => address[]) private _owners; // every owner of a record, oldest first
     mapping(bytes32 => uint256) private _recordOfId; // keccak(parcelId) -> active record id
     mapping(bytes32 => uint256) private _recordOfBoundary; // keccak(lats, lngs) -> active record id
@@ -127,14 +82,19 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
     uint256 public titleCount;
 
     event ApplicationSubmitted(
-        uint256 indexed appId, uint256 indexed recordId, string parcelId, address indexed applicant, uint256 pillars
+        uint256 indexed appId,
+        uint256 indexed recordId,
+        string parcelId,
+        address indexed applicant,
+        uint256 pillars,
+        bytes32 recordHash
     );
     event ApplicationApproved(uint256 indexed appId, uint256 indexed recordId, address indexed by);
-    event ApplicationRejected(uint256 indexed appId, uint256 indexed recordId, address indexed by, string reason);
+    event ApplicationRejected(uint256 indexed appId, uint256 indexed recordId, address indexed by);
     event TitleMinted(uint256 indexed recordId, uint256 indexed tokenId, address indexed owner);
     event TransferRequested(uint256 indexed transferId, uint256 indexed recordId, address from, address indexed to);
     event TransferApproved(uint256 indexed transferId, uint256 indexed recordId, address from, address to, address indexed by);
-    event TransferRejected(uint256 indexed transferId, uint256 indexed recordId, address indexed by, string reason);
+    event TransferRejected(uint256 indexed transferId, uint256 indexed recordId, address indexed by);
     event TransferCancelled(uint256 indexed transferId, uint256 indexed recordId);
 
     constructor(LandAccessControl acl_, IdentityRegistry identity_)
@@ -144,62 +104,48 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         identity = identity_;
     }
 
-    /// @notice Connects the fee ledger. Once set, approvals require the matching fee receipts.
-    function setFeeLedger(IFeeLedger ledger)
-        external
-        onlyLandRole(acl.DEFAULT_ADMIN_ROLE(), "Only the admin can connect the fee ledger")
-    {
-        require(address(feeLedger) == address(0), "Fee ledger already set");
-        feeLedger = ledger;
-    }
-
     // ---------- 1. registration ----------
 
     /// @notice A verified owner applies to register a parcel they already own off chain.
-    function submitApplication(ApplicationInput calldata input) external returns (uint256 appId) {
+    /// @param lats Corner pillars in micro-degrees (5.603717 -> 5603717), paired with `lngs`.
+    /// @param recordHash keccak256 of the off-chain record the Lands Commission holds for this application.
+    function submitApplication(
+        string calldata parcelId,
+        int32[] calldata lats,
+        int32[] calldata lngs,
+        bytes32 recordHash
+    ) external returns (uint256 appId) {
         require(identity.isVerified(msg.sender), "Verify your identity before registering land");
-        require(_validParcelId(input.parcelId), "Parcel ID must look like GA-BRK-0015");
-        bytes32 idKey = keccak256(bytes(input.parcelId));
-        require(_recordOfId[idKey] == 0, string.concat("Parcel ID ", input.parcelId, " is already used"));
-        require(input.lats.length == input.lngs.length, "Latitudes and longitudes must pair up");
-        require(input.lats.length >= 3, "A boundary needs at least 3 corner pillars");
-        require(input.lats.length <= 32, "A boundary can have at most 32 corner pillars");
-        for (uint256 i = 0; i < input.lats.length; i++) {
+        require(_validParcelId(parcelId), "Parcel ID must look like GA-BRK-0015");
+        bytes32 idKey = keccak256(bytes(parcelId));
+        require(_recordOfId[idKey] == 0, string.concat("Parcel ID ", parcelId, " is already used"));
+        require(lats.length == lngs.length, "Latitudes and longitudes must pair up");
+        require(lats.length >= 3, "A boundary needs at least 3 corner pillars");
+        require(lats.length <= 32, "A boundary can have at most 32 corner pillars");
+        for (uint256 i = 0; i < lats.length; i++) {
             require(
-                input.lats[i] >= MIN_LAT && input.lats[i] <= MAX_LAT && input.lngs[i] >= MIN_LNG
-                    && input.lngs[i] <= MAX_LNG,
+                lats[i] >= MIN_LAT && lats[i] <= MAX_LAT && lngs[i] >= MIN_LNG && lngs[i] <= MAX_LNG,
                 "All pillars must be inside Ghana"
             );
         }
-        bytes32 boundaryKey = keccak256(abi.encode(input.lats, input.lngs));
+        bytes32 boundaryKey = keccak256(abi.encode(lats, lngs));
         require(_recordOfBoundary[boundaryKey] == 0, "This boundary is already registered");
-        require(input.acresX100 > 0, "Area must be greater than zero");
-        require(bytes(input.holder).length > 0, "Name the allodial holder");
-        require(bytes(input.planNumber).length > 0, "Add the regional plan number from the site plan");
+        require(recordHash != bytes32(0), "Add the hash of the parcel record");
 
         _parcels.push(
             Parcel({
-                parcelId: input.parcelId,
-                interest: input.interest,
-                holder: input.holder,
-                region: input.region,
-                location: input.location,
-                planNumber: input.planNumber,
-                gpsAddress: input.gpsAddress,
-                acresX100: input.acresX100,
+                parcelId: parcelId,
                 status: Status.Pending,
                 owner: msg.sender,
                 tokenId: 0,
+                recordHash: recordHash,
                 registeredAt: 0,
                 updatedAt: uint64(block.timestamp)
             })
         );
         uint256 recordId = _parcels.length;
-        _lats[recordId] = input.lats;
-        _lngs[recordId] = input.lngs;
-        for (uint256 i = 0; i < input.docs.length; i++) {
-            _docs[recordId].push(input.docs[i]);
-        }
+        _lats[recordId] = lats;
+        _lngs[recordId] = lngs;
         _recordOfId[idKey] = recordId;
         _recordOfBoundary[boundaryKey] = recordId;
 
@@ -208,19 +154,16 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         a.applicant = msg.sender;
         a.createdAt = uint64(block.timestamp);
         appId = _apps.length;
-        emit ApplicationSubmitted(appId, recordId, input.parcelId, msg.sender, input.lats.length);
+        emit ApplicationSubmitted(appId, recordId, parcelId, msg.sender, lats.length, recordHash);
     }
 
     /// @notice Registrar approves: the title NFT is minted to the applicant and the record is locked.
+    /// @dev The Lands Commission checks the fee receipts (off chain) before it sends this.
     function approveApplication(uint256 appId)
         external
         onlyLandRole(acl.REGISTRAR_ROLE(), "Only the registrar can approve a registration")
     {
         Application storage a = _openApp(appId);
-        if (address(feeLedger) != address(0)) {
-            require(feeLedger.isPaid(a.recordId, FEE_STAMP_DUTY), "Record the stamp duty receipt before approving");
-            require(feeLedger.isPaid(a.recordId, FEE_FIRST_REGISTRATION), "Record the registration fee before approving");
-        }
         a.decision = Decision.Approved;
         a.decidedBy = msg.sender;
         a.decidedAt = uint64(block.timestamp);
@@ -238,16 +181,15 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         emit TitleMinted(a.recordId, tokenId, p.owner);
     }
 
-    function rejectApplication(uint256 appId, string calldata reason)
+    /// @notice Registrar refuses an application. The reason is given to the applicant off chain.
+    function rejectApplication(uint256 appId)
         external
         onlyLandRole(acl.REGISTRAR_ROLE(), "Only the registrar can reject a registration")
     {
-        require(bytes(reason).length > 0, "A reason is required to reject");
         Application storage a = _openApp(appId);
         a.decision = Decision.Rejected;
         a.decidedBy = msg.sender;
         a.decidedAt = uint64(block.timestamp);
-        a.reason = reason;
 
         Parcel storage p = _parcels[a.recordId - 1];
         p.status = Status.Rejected;
@@ -255,7 +197,7 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         // Free the id and the boundary so a corrected application can be made.
         delete _recordOfId[keccak256(bytes(p.parcelId))];
         delete _recordOfBoundary[keccak256(abi.encode(_lats[a.recordId], _lngs[a.recordId]))];
-        emit ApplicationRejected(appId, a.recordId, msg.sender, reason);
+        emit ApplicationRejected(appId, a.recordId, msg.sender);
     }
 
     // ---------- 2. transfer of ownership (sale agreed off chain) ----------
@@ -276,8 +218,7 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
                 requestedAt: uint64(block.timestamp),
                 decision: Decision.Waiting,
                 decidedBy: address(0),
-                decidedAt: 0,
-                reason: ""
+                decidedAt: 0
             })
         );
         transferId = _transfers.length;
@@ -304,9 +245,6 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
     {
         TransferRequest storage t = _openTransfer(transferId);
         require(identity.isVerified(t.to), "The new owner must have a verified identity");
-        if (address(feeLedger) != address(0)) {
-            require(feeLedger.transferFeePaid(transferId), "Record the transfer fee before approving");
-        }
         t.decision = Decision.Approved;
         t.decidedBy = msg.sender;
         t.decidedAt = uint64(block.timestamp);
@@ -319,18 +257,17 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
         emit TransferApproved(transferId, t.recordId, t.from, t.to, msg.sender);
     }
 
-    function rejectTransfer(uint256 transferId, string calldata reason)
+    /// @notice Registrar refuses a transfer. The reason is given to the owner off chain.
+    function rejectTransfer(uint256 transferId)
         external
         onlyLandRole(acl.REGISTRAR_ROLE(), "Only the registrar can reject a transfer")
     {
-        require(bytes(reason).length > 0, "A reason is required to reject");
         TransferRequest storage t = _openTransfer(transferId);
         t.decision = Decision.Rejected;
         t.decidedBy = msg.sender;
         t.decidedAt = uint64(block.timestamp);
-        t.reason = reason;
         _closeTransfer(t);
-        emit TransferRejected(transferId, t.recordId, msg.sender, reason);
+        emit TransferRejected(transferId, t.recordId, msg.sender);
     }
 
     // ---------- reads ----------
@@ -346,11 +283,6 @@ contract TitleRegistry is ERC721Enumerable, LandRoleGuard {
     function getBoundary(uint256 recordId) external view returns (int32[] memory lats, int32[] memory lngs) {
         _record(recordId);
         return (_lats[recordId], _lngs[recordId]);
-    }
-
-    function getDocs(uint256 recordId) external view returns (Doc[] memory) {
-        _record(recordId);
-        return _docs[recordId];
     }
 
     /// @notice Every owner this title has had, oldest first. Empty until the title is minted.

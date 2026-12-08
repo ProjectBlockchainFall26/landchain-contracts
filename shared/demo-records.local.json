@@ -1,0 +1,746 @@
+{
+  "records": [
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0001",
+        "interest": "Customary freehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4101/26",
+        "gps_address": "EA-1707-5613",
+        "acres_x100": 620,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x4adc2cec4f7dc8ed8d89afbf577615dc3ffa79121c4ec6306a14ed93225f356c"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0xc585f4ca0124893b03facbbcd12d9d70114bf880796cb659e14fc78a8c414a27"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x1315bb5d4a709929de2532b84386479d8f6dbbd768d388c46c04af47759500d5"
+          }
+        ],
+        "salt": "0xe0440be9bea6dfc23b911050c48f3b34"
+      },
+      "record_hash": "0x0473c7739e9630a99bdb82640d2ead7b9b637f4629eae5551ddb4262650dd55f",
+      "applicant": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0002",
+        "interest": "Common-law freehold",
+        "holder": "Owusu Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4102/26",
+        "gps_address": "EA-1714-5626",
+        "acres_x100": 840,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0xed0fd701f413a0a2e64bbf3d813515ca3e45f44a937b1f32a95cb90ff8637fbd"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x0a88891140a39a32370b3b53ac970df49bea0c4b882a40ec14124456f3006824"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0xaa84c23db70537f00a4f1ec10d5c34cb29461374ebfe03edd2a1fcc989dc9f4f"
+          }
+        ],
+        "salt": "0x6d09bbb8b2d0be3a587bb81b4d01d37f"
+      },
+      "record_hash": "0x794b34ef0897a8752a4f2072cd18b28e151a4d675c17b21d2158601302e55fb9",
+      "applicant": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0003",
+        "interest": "Customary freehold",
+        "holder": "Agyeman Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4103/26",
+        "gps_address": "EA-1721-5639",
+        "acres_x100": 1536,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x62d87b78e0329e89a693c01bac2db8d44443526a22baf66b7e38ac2b563cb962"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x4f481a8c66c9ea5efb8b59c4d707fdd6bb98709658e0adfb05ecf770027a87f0"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x8eea2c7ed7d01eecc1058beef65d3909df10aee199734072a643a7844ca8288d"
+          }
+        ],
+        "salt": "0x8a4953422ce815dffa7e8c14aaeb51a5"
+      },
+      "record_hash": "0x9201886cabcd92c2feee7bf5e1d51910cec3e0be7eaa66af53643a5f1d1786e6",
+      "applicant": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0004",
+        "interest": "Customary freehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4104/26",
+        "gps_address": "EA-1728-5652",
+        "acres_x100": 710,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0xf7fad5333a484be4a9b9a877123bd4e5330b59a8b93aca8947330ae873fe3c00"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0xbcaca36e3e5751909e5208ce0dbb678f9ccd2caf3ffdb5024bf1b98df26ad869"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0xf608b5d5979fe319e10c703569a3cc3f13cdd428ef053e9342463e870c70f84a"
+          }
+        ],
+        "salt": "0x99beb6e627b75fdcf567eb5b8b0517d1"
+      },
+      "record_hash": "0x377fa6eaeca7dacf1177e35d9f68fa9bcd24167531b2f6dcb7fa303098ef98bd",
+      "applicant": "0xd03ea8624c8c5987235048901fb614fdca89b117"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0005",
+        "interest": "Customary freehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4105/26",
+        "gps_address": "EA-1735-5665",
+        "acres_x100": 910,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0xf1604279a5880d28e2b6bfb740ec9383f56bbe2d66650549b7f8edf9ae90a61a"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x8d40541266f2e49e6e7d805fef55e2b8008a6f30d402d6a709606effa3331ff8"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x1e69b7794ad1946b4e276eb2045e48a49272ab2088804b7060aa2b631406f01c"
+          }
+        ],
+        "salt": "0xe20c8ddf466457c6b7f0c9e88633ab97"
+      },
+      "record_hash": "0x39eaaa300c70876acc78824654fde85dbcb32c27a55f139fa2e0f5d63cf8c113",
+      "applicant": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0006",
+        "interest": "Allodial",
+        "holder": "Agyeman Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4106/26",
+        "gps_address": "EA-1742-5678",
+        "acres_x100": 830,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x1e0570e5d4a83013eff7a7b9b62b29ca0025d12b595a5848ae1077e699605ddf"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x084465179e58e0559408900d7554e3b21f12c9278b344a09a8fd229e6444696e"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0xb79dd9efb9fc4d25fdbb8b48b85fc55605cbf795f43f7748fc8d3d9954975c0e"
+          }
+        ],
+        "salt": "0xea80f27772f5e6a4d295f72351b04de7"
+      },
+      "record_hash": "0xf6cd601b2faa721e305e82499643b01e3363292690e937b6c12f4955fad39c95",
+      "applicant": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0007",
+        "interest": "Leasehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4107/26",
+        "gps_address": "EA-1749-5691",
+        "acres_x100": 540,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x8fd6addb0218c3e108da1a76b057b8cc9e3a396886852ba49a85c77ab68c161b"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x958f02ca57686dbb7c7bc005320065493a2028d59930a89db7935085c43719cf"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x92ba6b51b7f2ce349b6c764367f16ad90d74730e20902121bed6e9c271217302"
+          }
+        ],
+        "salt": "0x9eb56ed7d28582848acd226c4ce40f4d"
+      },
+      "record_hash": "0x4fd855815e9b7a306c319ccf80f5e8a2ff1113316b6508255f5bdd3ea88c5f39",
+      "applicant": "0xd03ea8624c8c5987235048901fb614fdca89b117"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0008",
+        "interest": "Common-law freehold",
+        "holder": "Boakye Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4108/26",
+        "gps_address": "EA-1756-5704",
+        "acres_x100": 390,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x2b32cd599d650ad7fffb197fc3765b14b929b63871b50d53aac4e4820852351f"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x004be4ce3942290e1db4eceb932b82308f8e27287ad15fb665f699c5bb353c4f"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x0d120e69162c749f552ead787c73dd0548cf30d6bf2995392037c0eb65a068d2"
+          }
+        ],
+        "salt": "0x98a112699788c73fa2a41e8b4677320f"
+      },
+      "record_hash": "0x5dcc3f14cf57e9f977d61cbbb0f8d12e0e193f7e6c476f73a653efcb03713cdd",
+      "applicant": "0xd03ea8624c8c5987235048901fb614fdca89b117"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0009",
+        "interest": "Allodial",
+        "holder": "Owusu Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4109/26",
+        "gps_address": "EA-1763-5717",
+        "acres_x100": 788,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x07ffa87013231b9b3f4bc44799c83fb15ea24d34620d1fcf156153a33d7254ec"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x8131d5ba5e11fcc53b5bfb4eea805b51092e135a6bd1dc282742ece9fcf87a76"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0xda17f3f752aa140758736e87864faa63e755ba2a0f1082153d8bf5376715c667"
+          }
+        ],
+        "salt": "0x1d772ad89d331560fb225c71ef061e60"
+      },
+      "record_hash": "0x67355b1bf58155ba6adb54536c994de7ee0bb238f1c846906699417767bc024c",
+      "applicant": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0010",
+        "interest": "Customary freehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4110/26",
+        "gps_address": "EA-1770-5730",
+        "acres_x100": 660,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x6cf00b8479aad02e8c939e5eb030e358314845bf723a79921dae46ab90506e09"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x4839f95f5731cd9d1cd93b370d038f0ae7710ab5bf90815f41eaae3748da68db"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x07bffa17515be2147129a151fdb83c1dddcb3aa851c1197d6e1e943a2d212b1e"
+          }
+        ],
+        "salt": "0xaae5c32f14e57e506f57c58583e51361"
+      },
+      "record_hash": "0x37bbab5083ec05d1bdef9e71b140ff3d9f8747dd88a8fa8f6ec839e260f76f83",
+      "applicant": "0x95ced938f7991cd0dfcb48f0a06a40fa1af46ebc"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0011",
+        "interest": "Customary freehold",
+        "holder": "Mensah Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4111/26",
+        "gps_address": "EA-1777-5743",
+        "acres_x100": 1020,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0xdd423de9e922ee5c095dda722e2d9cd653e293e32eb3c8f08edab50f7a0fa236"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0xee2b3893d390ffc4b6e8fa4635ddb3b67add8f24e28a9b9a144d501354d3a408"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x753692196d0ea24c50c1d43e43b080339e0e5a66a3b0ef9418a4a7ddd33b08fc"
+          }
+        ],
+        "salt": "0xbf8a4a030507779d5ba4beab2ab8dc87"
+      },
+      "record_hash": "0x1e7498d72471a92cb03a0fdc20199dca4291742fda068fc5980c6c645b5b3d73",
+      "applicant": "0xd03ea8624c8c5987235048901fb614fdca89b117"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0012",
+        "interest": "Leasehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4112/26",
+        "gps_address": "EA-1784-5756",
+        "acres_x100": 492,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x548f51367d47f4a34f83211d12085aa55b4eb62a0ff4da65be891ee1e9325b25"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x09aaa3eb30d5de89d077bcfa3e426083e7ff122929e7b3e15cb2d96068f99f6a"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x1aebb6135e75e4e2efa97d4239f2ed01046e490d7f16a2a00f257f6f1c5cc345"
+          }
+        ],
+        "salt": "0x5d59cc79d7fe060d95e2c4929202aa43"
+      },
+      "record_hash": "0xfd378ad1e32915ad3b434789a4de3d184924ce37feb1e529f2780409ce5f85ad",
+      "applicant": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0013",
+        "interest": "Customary freehold",
+        "holder": "Berekuso Stool",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4113/26",
+        "gps_address": "EA-1791-5769",
+        "acres_x100": 580,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0xcbc6284a9c77b530bdbdb28a226b511429d4e63d96a7ba1bd738707e77ca2de0"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x53f0bdfd7a708d4b19f69761d4cc4d2f9726a5c5f135959c5adf63f4f6fe490b"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x955eae2ed253713d9b3e7f0f02e9f583a6f8dc0c3133213affb4803509debb54"
+          }
+        ],
+        "salt": "0xbf819a2c449df65dd2ba6400516d6bff"
+      },
+      "record_hash": "0x6fe4ac41e5ea423a147868994204cdd9a6b5cc65cd03ce25b58bfa1af26a9eea",
+      "applicant": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d"
+    },
+    {
+      "record": {
+        "version": 1,
+        "parcel_id": "GA-BRK-0014",
+        "interest": "Customary freehold",
+        "holder": "Agyeman Family",
+        "region": "Eastern",
+        "location": "Berekuso, Eastern Region",
+        "plan_number": "SER B4114/26",
+        "gps_address": "EA-1798-5782",
+        "acres_x100": 440,
+        "docs": [
+          {
+            "doc_type": "Site plan",
+            "sha256": "0x1ad79dd207d796736b034403ff74a29d075b45f4573b6a5489f3ead21df774cf"
+          },
+          {
+            "doc_type": "Indenture",
+            "sha256": "0x60c5e8e47e1371bdd17b66efa85d1b4280a3e4409cf9d2931d30734644faa344"
+          },
+          {
+            "doc_type": "Search report",
+            "sha256": "0x0b3695967cddd00be08bc5f1113856b3da8afe83d9aafb064316ef677c4a0c2e"
+          }
+        ],
+        "salt": "0x56d8cd259871057fb8421d69f5b224e7"
+      },
+      "record_hash": "0x26605c538f5b5ff23da4fe02b47fdb6c4a6bda453b182150119f8b01acaf03f1",
+      "applicant": "0xd03ea8624c8c5987235048901fb614fdca89b117"
+    }
+  ],
+  "payments": [
+    {
+      "parcel_id": "GA-BRK-0001",
+      "record_hash": "0x0473c7739e9630a99bdb82640d2ead7b9b637f4629eae5551ddb4262650dd55f",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4101",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0001",
+      "record_hash": "0x0473c7739e9630a99bdb82640d2ead7b9b637f4629eae5551ddb4262650dd55f",
+      "kind": "Stamp duty",
+      "amount_pesewas": 372000,
+      "receipt_no": "LC/RCPT/2026/4102",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0001",
+      "record_hash": "0x0473c7739e9630a99bdb82640d2ead7b9b637f4629eae5551ddb4262650dd55f",
+      "kind": "First registration",
+      "amount_pesewas": 824600,
+      "receipt_no": "LC/RCPT/2026/4103",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0001",
+      "record_hash": "0x0473c7739e9630a99bdb82640d2ead7b9b637f4629eae5551ddb4262650dd55f",
+      "kind": "Transfer",
+      "amount_pesewas": 681100,
+      "receipt_no": "LC/RCPT/2026/4104",
+      "transfer_id": 1
+    },
+    {
+      "parcel_id": "GA-BRK-0002",
+      "record_hash": "0x794b34ef0897a8752a4f2072cd18b28e151a4d675c17b21d2158601302e55fb9",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4105",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0002",
+      "record_hash": "0x794b34ef0897a8752a4f2072cd18b28e151a4d675c17b21d2158601302e55fb9",
+      "kind": "Stamp duty",
+      "amount_pesewas": 504000,
+      "receipt_no": "LC/RCPT/2026/4106",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0002",
+      "record_hash": "0x794b34ef0897a8752a4f2072cd18b28e151a4d675c17b21d2158601302e55fb9",
+      "kind": "First registration",
+      "amount_pesewas": 1060200,
+      "receipt_no": "LC/RCPT/2026/4107",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0003",
+      "record_hash": "0x9201886cabcd92c2feee7bf5e1d51910cec3e0be7eaa66af53643a5f1d1786e6",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4108",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0003",
+      "record_hash": "0x9201886cabcd92c2feee7bf5e1d51910cec3e0be7eaa66af53643a5f1d1786e6",
+      "kind": "Stamp duty",
+      "amount_pesewas": 921600,
+      "receipt_no": "LC/RCPT/2026/4109",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0003",
+      "record_hash": "0x9201886cabcd92c2feee7bf5e1d51910cec3e0be7eaa66af53643a5f1d1786e6",
+      "kind": "First registration",
+      "amount_pesewas": 1884800,
+      "receipt_no": "LC/RCPT/2026/4110",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0004",
+      "record_hash": "0x377fa6eaeca7dacf1177e35d9f68fa9bcd24167531b2f6dcb7fa303098ef98bd",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4111",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0004",
+      "record_hash": "0x377fa6eaeca7dacf1177e35d9f68fa9bcd24167531b2f6dcb7fa303098ef98bd",
+      "kind": "Stamp duty",
+      "amount_pesewas": 426000,
+      "receipt_no": "LC/RCPT/2026/4112",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0004",
+      "record_hash": "0x377fa6eaeca7dacf1177e35d9f68fa9bcd24167531b2f6dcb7fa303098ef98bd",
+      "kind": "First registration",
+      "amount_pesewas": 942400,
+      "receipt_no": "LC/RCPT/2026/4113",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0005",
+      "record_hash": "0x39eaaa300c70876acc78824654fde85dbcb32c27a55f139fa2e0f5d63cf8c113",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4114",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0005",
+      "record_hash": "0x39eaaa300c70876acc78824654fde85dbcb32c27a55f139fa2e0f5d63cf8c113",
+      "kind": "Stamp duty",
+      "amount_pesewas": 546000,
+      "receipt_no": "LC/RCPT/2026/4115",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0005",
+      "record_hash": "0x39eaaa300c70876acc78824654fde85dbcb32c27a55f139fa2e0f5d63cf8c113",
+      "kind": "First registration",
+      "amount_pesewas": 1178000,
+      "receipt_no": "LC/RCPT/2026/4116",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0006",
+      "record_hash": "0xf6cd601b2faa721e305e82499643b01e3363292690e937b6c12f4955fad39c95",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4117",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0006",
+      "record_hash": "0xf6cd601b2faa721e305e82499643b01e3363292690e937b6c12f4955fad39c95",
+      "kind": "Stamp duty",
+      "amount_pesewas": 498000,
+      "receipt_no": "LC/RCPT/2026/4118",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0006",
+      "record_hash": "0xf6cd601b2faa721e305e82499643b01e3363292690e937b6c12f4955fad39c95",
+      "kind": "First registration",
+      "amount_pesewas": 1060200,
+      "receipt_no": "LC/RCPT/2026/4119",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0007",
+      "record_hash": "0x4fd855815e9b7a306c319ccf80f5e8a2ff1113316b6508255f5bdd3ea88c5f39",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4120",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0007",
+      "record_hash": "0x4fd855815e9b7a306c319ccf80f5e8a2ff1113316b6508255f5bdd3ea88c5f39",
+      "kind": "Stamp duty",
+      "amount_pesewas": 324000,
+      "receipt_no": "LC/RCPT/2026/4121",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0007",
+      "record_hash": "0x4fd855815e9b7a306c319ccf80f5e8a2ff1113316b6508255f5bdd3ea88c5f39",
+      "kind": "First registration",
+      "amount_pesewas": 706800,
+      "receipt_no": "LC/RCPT/2026/4122",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0008",
+      "record_hash": "0x5dcc3f14cf57e9f977d61cbbb0f8d12e0e193f7e6c476f73a653efcb03713cdd",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4123",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0008",
+      "record_hash": "0x5dcc3f14cf57e9f977d61cbbb0f8d12e0e193f7e6c476f73a653efcb03713cdd",
+      "kind": "Stamp duty",
+      "amount_pesewas": 234000,
+      "receipt_no": "LC/RCPT/2026/4124",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0008",
+      "record_hash": "0x5dcc3f14cf57e9f977d61cbbb0f8d12e0e193f7e6c476f73a653efcb03713cdd",
+      "kind": "First registration",
+      "amount_pesewas": 471200,
+      "receipt_no": "LC/RCPT/2026/4125",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0008",
+      "record_hash": "0x5dcc3f14cf57e9f977d61cbbb0f8d12e0e193f7e6c476f73a653efcb03713cdd",
+      "kind": "Transfer",
+      "amount_pesewas": 389200,
+      "receipt_no": "LC/RCPT/2026/4126",
+      "transfer_id": 3
+    },
+    {
+      "parcel_id": "GA-BRK-0009",
+      "record_hash": "0x67355b1bf58155ba6adb54536c994de7ee0bb238f1c846906699417767bc024c",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4127",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0009",
+      "record_hash": "0x67355b1bf58155ba6adb54536c994de7ee0bb238f1c846906699417767bc024c",
+      "kind": "Stamp duty",
+      "amount_pesewas": 472800,
+      "receipt_no": "LC/RCPT/2026/4128",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0009",
+      "record_hash": "0x67355b1bf58155ba6adb54536c994de7ee0bb238f1c846906699417767bc024c",
+      "kind": "First registration",
+      "amount_pesewas": 942400,
+      "receipt_no": "LC/RCPT/2026/4129",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0010",
+      "record_hash": "0x37bbab5083ec05d1bdef9e71b140ff3d9f8747dd88a8fa8f6ec839e260f76f83",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4130",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0010",
+      "record_hash": "0x37bbab5083ec05d1bdef9e71b140ff3d9f8747dd88a8fa8f6ec839e260f76f83",
+      "kind": "Stamp duty",
+      "amount_pesewas": 396000,
+      "receipt_no": "LC/RCPT/2026/4131",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0010",
+      "record_hash": "0x37bbab5083ec05d1bdef9e71b140ff3d9f8747dd88a8fa8f6ec839e260f76f83",
+      "kind": "First registration",
+      "amount_pesewas": 824600,
+      "receipt_no": "LC/RCPT/2026/4132",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0011",
+      "record_hash": "0x1e7498d72471a92cb03a0fdc20199dca4291742fda068fc5980c6c645b5b3d73",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4133",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0011",
+      "record_hash": "0x1e7498d72471a92cb03a0fdc20199dca4291742fda068fc5980c6c645b5b3d73",
+      "kind": "Stamp duty",
+      "amount_pesewas": 612000,
+      "receipt_no": "LC/RCPT/2026/4134",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0011",
+      "record_hash": "0x1e7498d72471a92cb03a0fdc20199dca4291742fda068fc5980c6c645b5b3d73",
+      "kind": "First registration",
+      "amount_pesewas": 1295800,
+      "receipt_no": "LC/RCPT/2026/4135",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0012",
+      "record_hash": "0xfd378ad1e32915ad3b434789a4de3d184924ce37feb1e529f2780409ce5f85ad",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4136",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0012",
+      "record_hash": "0xfd378ad1e32915ad3b434789a4de3d184924ce37feb1e529f2780409ce5f85ad",
+      "kind": "Stamp duty",
+      "amount_pesewas": 295200,
+      "receipt_no": "LC/RCPT/2026/4137",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0012",
+      "record_hash": "0xfd378ad1e32915ad3b434789a4de3d184924ce37feb1e529f2780409ce5f85ad",
+      "kind": "First registration",
+      "amount_pesewas": 589000,
+      "receipt_no": "LC/RCPT/2026/4138",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0013",
+      "record_hash": "0x6fe4ac41e5ea423a147868994204cdd9a6b5cc65cd03ce25b58bfa1af26a9eea",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4139",
+      "transfer_id": null
+    },
+    {
+      "parcel_id": "GA-BRK-0014",
+      "record_hash": "0x26605c538f5b5ff23da4fe02b47fdb6c4a6bda453b182150119f8b01acaf03f1",
+      "kind": "Official search",
+      "amount_pesewas": 16300,
+      "receipt_no": "LC/RCPT/2026/4140",
+      "transfer_id": null
+    }
+  ]
+}
